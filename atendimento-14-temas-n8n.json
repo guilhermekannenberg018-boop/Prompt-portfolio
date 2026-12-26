@@ -2,12 +2,17 @@
   "name": "atendimento-14-temas",
   "nodes": [
     {
-      "parameters": {"options": {}},
+      "parameters": {
+        "options": {}
+      },
       "id": "chat-trigger",
       "name": "When chat message received",
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "webhookId": "atendimento-14-temas-chat"
     },
     {
@@ -22,14 +27,57 @@
       "name": "AI Agent - atendimento 14 temas",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
-      "position": [260, 0]
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "openai-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        180
+      ]
     }
   ],
   "connections": {
     "When chat message received": {
-      "main": [[{"node": "AI Agent - atendimento 14 temas", "type": "main", "index": 0}]]
+      "main": [
+        [
+          {
+            "node": "AI Agent - atendimento 14 temas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - atendimento 14 temas",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "pinData": {},
-  "meta": {"templateCredsSetupCompleted": false}
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
 }
