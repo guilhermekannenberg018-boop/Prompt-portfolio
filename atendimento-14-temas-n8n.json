@@ -1,0 +1,35 @@
+{
+  "name": "atendimento-14-temas",
+  "nodes": [
+    {
+      "parameters": {"options": {}},
+      "id": "chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0],
+      "webhookId": "atendimento-14-temas-chat"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "Você é o atendimento de uma loja de ecommerce. Descubra o tema da mensagem entre 14: defeito, atraso, elogio, fora do prazo, dúvida, troca de tamanho, produto errado, cancelamento de pedido, produto danificado na entrega, endereço de entrega errado, reembolso, cupom de desconto não funciona, segunda via da nota fiscal e pedido incompleto. Responda em tom humano e amigável, na língua do cliente, mencionando cada tema pelo nome, até 60 palavras por tema e mais 30 por tema a mais. Junte as provas (fotos, número do pedido, data) sem prometer decisão. Se o assunto não for nenhum dos 14 temas ou não estiver nos dados, responda: Essa eu não sei responder, irei passar o atendimento para um humano e logo te retornamos."
+        }
+      },
+      "id": "ai-agent",
+      "name": "AI Agent - atendimento 14 temas",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{"node": "AI Agent - atendimento 14 temas", "type": "main", "index": 0}]]
+    }
+  },
+  "pinData": {},
+  "meta": {"templateCredsSetupCompleted": false}
+}
